@@ -1,0 +1,184 @@
+<div id="initimesheet-mockup">
+  <style>
+    #initimesheet-mockup {
+      --app-bg: light-dark(#f5f7fb, #10141c);
+      --app-surface: light-dark(#ffffff, #171c26);
+      --app-surface-2: light-dark(#f8fafc, #1d2430);
+      --app-text: light-dark(#18212f, #f2f5f9);
+      --app-muted: light-dark(#6b778c, #9aa7ba);
+      --app-border: light-dark(#e5eaf1, #303948);
+      --app-primary: #4f9fe8;
+      --app-primary-soft: light-dark(#eaf5ff, #20364d);
+      --app-green: #1c9a68;
+      --app-orange: #d97706;
+      --app-red: #c24154;
+      color: var(--app-text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+    }
+    #initimesheet-mockup * { box-sizing: border-box; }
+    #initimesheet-mockup .app-window {
+      display: grid;
+      grid-template-columns: 218px 1fr;
+      min-height: 650px;
+      background: var(--app-bg);
+      border: 1px solid var(--app-border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    #initimesheet-mockup .sidebar {
+      background: var(--app-surface);
+      border-right: 1px solid var(--app-border);
+      padding: 22px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    #initimesheet-mockup .brand { display:flex; align-items:center; gap:10px; padding:0 9px; font-weight:600; letter-spacing:-.01em; }
+    #initimesheet-mockup .brand-mark { width:31px; height:31px; border-radius:10px; background:var(--app-primary); color:white; display:grid; place-items:center; font-weight:700; }
+    #initimesheet-mockup .workspace { margin:0 5px; padding:10px 11px; border:1px solid var(--app-border); border-radius:10px; display:flex; justify-content:space-between; align-items:center; color:var(--app-muted); font-size:12px; }
+    #initimesheet-mockup .nav { display:grid; gap:4px; }
+    #initimesheet-mockup .nav button { border:0; background:transparent; color:var(--app-muted); text-align:left; display:flex; align-items:center; gap:11px; border-radius:9px; padding:10px 11px; cursor:pointer; font:inherit; }
+    #initimesheet-mockup .nav button:hover, #initimesheet-mockup .nav button.active { color:var(--app-primary); background:var(--app-primary-soft); }
+    #initimesheet-mockup .sidebar-bottom { margin-top:auto; display:grid; gap:8px; }
+    #initimesheet-mockup .profile { border-top:1px solid var(--app-border); padding:14px 8px 0; display:flex; align-items:center; gap:9px; }
+    #initimesheet-mockup .avatar { width:30px; height:30px; border-radius:50%; background:#dbe5ff; color:#3157d5; display:grid; place-items:center; font-size:12px; font-weight:600; }
+    #initimesheet-mockup .main { min-width:0; padding:25px 30px 34px; }
+    #initimesheet-mockup .topbar { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:25px; }
+    #initimesheet-mockup h1 { margin:0; font-size:24px; letter-spacing:-.03em; }
+    #initimesheet-mockup .subtitle { color:var(--app-muted); margin-top:5px; }
+    #initimesheet-mockup .top-actions { display:flex; align-items:center; gap:9px; }
+    #initimesheet-mockup .icon-btn, #initimesheet-mockup .secondary-btn, #initimesheet-mockup .primary-btn { border:1px solid var(--app-border); background:var(--app-surface); color:var(--app-text); border-radius:9px; padding:9px 12px; display:inline-flex; align-items:center; gap:7px; font:inherit; cursor:pointer; }
+    #initimesheet-mockup .icon-btn { padding:9px; }
+    #initimesheet-mockup .primary-btn { color:white; background:var(--app-primary); border-color:var(--app-primary); font-weight:600; }
+    #initimesheet-mockup .content { display:grid; gap:18px; }
+    #initimesheet-mockup .stats { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+    #initimesheet-mockup .stat, #initimesheet-mockup .panel { background:var(--app-surface); border:1px solid var(--app-border); border-radius:14px; }
+    #initimesheet-mockup .stat { padding:17px 18px; }
+    #initimesheet-mockup .stat-label { color:var(--app-muted); font-size:12px; }
+    #initimesheet-mockup .stat-value { font-size:25px; font-weight:650; margin-top:8px; letter-spacing:-.03em; }
+    #initimesheet-mockup .stat-note { color:var(--app-green); font-size:12px; margin-top:4px; }
+    #initimesheet-mockup .two-col { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr); gap:18px; }
+    #initimesheet-mockup .panel { padding:19px; min-width:0; }
+    #initimesheet-mockup .panel-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+    #initimesheet-mockup h2 { margin:0; font-size:15px; letter-spacing:-.01em; }
+    #initimesheet-mockup .muted { color:var(--app-muted); }
+    #initimesheet-mockup .week-nav { display:flex; gap:6px; align-items:center; color:var(--app-muted); font-size:12px; }
+    #initimesheet-mockup .week-nav button { border:0; background:transparent; color:inherit; cursor:pointer; padding:4px; }
+    #initimesheet-mockup .week-grid { display:grid; grid-template-columns:72px repeat(7,1fr); gap:6px; }
+    #initimesheet-mockup .day { color:var(--app-muted); font-size:11px; text-align:center; padding-bottom:4px; }
+    #initimesheet-mockup .row-label { color:var(--app-muted); font-size:11px; display:flex; align-items:center; }
+    #initimesheet-mockup .cell { min-height:46px; border:1px solid var(--app-border); border-radius:8px; padding:7px; font-size:11px; background:var(--app-surface-2); }
+    #initimesheet-mockup .cell.active { background:var(--app-primary-soft); border-color:#aebcff; color:var(--app-primary); font-weight:600; }
+    #initimesheet-mockup .cell span { display:block; color:var(--app-muted); font-weight:400; margin-top:3px; }
+    #initimesheet-mockup .timer { background:var(--app-surface); border:1px solid #b8dcf8; color:var(--app-text); }
+    #initimesheet-mockup .timer .muted, #initimesheet-mockup .timer .timer-meta { color:var(--app-muted); }
+    #initimesheet-mockup .timer-time { font-size:35px; font-weight:650; letter-spacing:.03em; margin:18px 0; }
+    #initimesheet-mockup .timer-controls { display:flex; gap:8px; }
+    #initimesheet-mockup .timer-controls button { flex:1; border:0; border-radius:9px; padding:10px; cursor:pointer; font:inherit; font-weight:600; }
+    #initimesheet-mockup .timer-controls .stop { color:white; background:var(--app-primary); }
+    #initimesheet-mockup .timer-controls .select { color:var(--app-text); background:var(--app-surface-2); text-align:left; }
+    #initimesheet-mockup table { width:100%; border-collapse:collapse; }
+    #initimesheet-mockup th, #initimesheet-mockup td { text-align:left; padding:10px 7px; border-bottom:1px solid var(--app-border); }
+    #initimesheet-mockup th { color:var(--app-muted); font-size:11px; font-weight:500; }
+    #initimesheet-mockup td { font-size:12px; }
+    #initimesheet-mockup .tag { display:inline-flex; align-items:center; gap:5px; padding:4px 7px; border-radius:999px; background:var(--app-primary-soft); color:var(--app-primary); font-size:11px; }
+    #initimesheet-mockup .dot { width:6px; height:6px; border-radius:50%; background:currentColor; }
+    #initimesheet-mockup .hidden { display:none; }
+    #initimesheet-mockup .login-screen { min-height:650px; display:grid; grid-template-columns:1fr 1fr; background:#fff; border:1px solid var(--app-border); border-radius:18px; overflow:hidden; }
+    #initimesheet-mockup .login-form { display:flex; align-items:center; justify-content:center; padding:52px; background:#fff; }
+    #initimesheet-mockup .login-box { width:min(100%, 360px); }
+    #initimesheet-mockup .login-kicker { color:var(--app-primary); font-size:12px; font-weight:650; letter-spacing:.08em; text-transform:uppercase; }
+    #initimesheet-mockup .login-box h1 { font-size:32px; margin-top:10px; }
+    #initimesheet-mockup .login-copy { color:var(--app-muted); line-height:1.5; margin:10px 0 27px; }
+    #initimesheet-mockup .field { display:grid; gap:7px; margin-top:16px; }
+    #initimesheet-mockup .field label { font-size:12px; font-weight:600; }
+    #initimesheet-mockup .field input { width:100%; border:1px solid var(--app-border); border-radius:9px; padding:12px; background:#fff; color:var(--app-text); font:inherit; }
+    #initimesheet-mockup .login-submit { width:100%; justify-content:center; margin-top:22px; padding:12px; }
+    #initimesheet-mockup .login-side { background:#eaf5ff; padding:48px; display:flex; flex-direction:column; justify-content:space-between; color:#21415c; }
+    #initimesheet-mockup .login-side h2 { font-size:28px; line-height:1.15; max-width:320px; }
+    #initimesheet-mockup .login-side p { color:#55738c; max-width:330px; line-height:1.55; }
+    #initimesheet-mockup .login-preview { background:#fff; border:1px solid #cae6fb; border-radius:14px; padding:15px; max-width:320px; box-shadow:0 15px 40px rgba(71, 144, 204, .12); }
+    #initimesheet-mockup .login-preview-bar { display:flex; gap:5px; margin-bottom:14px; }
+    #initimesheet-mockup .login-preview-bar span { width:7px; height:7px; border-radius:50%; background:#b8dcf8; }
+    @media (max-width: 760px) {
+      #initimesheet-mockup .app-window { grid-template-columns:1fr; }
+      #initimesheet-mockup .sidebar { border-right:0; border-bottom:1px solid var(--app-border); padding:14px; gap:14px; }
+      #initimesheet-mockup .workspace, #initimesheet-mockup .sidebar-bottom, #initimesheet-mockup .profile { display:none; }
+      #initimesheet-mockup .nav { display:flex; overflow:auto; }
+      #initimesheet-mockup .nav button { white-space:nowrap; }
+      #initimesheet-mockup .main { padding:20px 16px 26px; }
+      #initimesheet-mockup .two-col, #initimesheet-mockup .stats { grid-template-columns:1fr; }
+      #initimesheet-mockup .week-grid { grid-template-columns:52px repeat(7, minmax(42px,1fr)); overflow:auto; }
+      #initimesheet-mockup .login-screen { grid-template-columns:1fr; }
+      #initimesheet-mockup .login-side { display:none; }
+    }
+  </style>
+
+  <div class="viz-carousel" aria-label="Initimesheet dashboard design directions">
+    <section data-variant="Time-first" aria-label="Time-first dashboard">
+      <div class="app-window">
+        <aside class="sidebar">
+          <div class="brand"><span>Initimesheet</span></div>
+          <div class="workspace"><span>My workspace</span><i data-lucide="chevron-down" aria-hidden="true"></i></div>
+          <nav class="nav" aria-label="Main navigation">
+            <button class="active" data-view="dashboard"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Dashboard</button>
+            <button data-view="timesheets"><i data-lucide="clock-3" aria-hidden="true"></i>Timesheets</button>
+            <button data-view="reports"><i data-lucide="bar-chart-3" aria-hidden="true"></i>Reports</button>
+            <button data-view="projects"><i data-lucide="folder-kanban" aria-hidden="true"></i>Projects</button>
+          </nav>
+          <div class="sidebar-bottom"><button class="nav"><span><i data-lucide="settings" aria-hidden="true"></i> Settings</span></button></div>
+          <div class="profile"><div class="avatar">DU</div><div><div style="font-weight:600;font-size:12px">Demo User One</div><div class="muted" style="font-size:11px">USER</div></div><i data-lucide="more-horizontal" aria-hidden="true" style="margin-left:auto;color:var(--app-muted)"></i></div>
+        </aside>
+        <main class="main">
+          <div class="topbar"><div><h1>Good morning, Demo</h1><div class="subtitle">Tuesday, November 25, 2026 · Your work at a glance</div></div><div class="top-actions"><button class="icon-btn" aria-label="Notifications"><i data-lucide="bell" aria-hidden="true"></i></button><button class="primary-btn"><i data-lucide="plus" aria-hidden="true"></i> Add time</button></div></div>
+          <div class="content">
+            <div class="stats"><div class="stat"><div class="stat-label">This week</div><div class="stat-value">18h 35m</div><div class="stat-note">+12% from last week</div></div><div class="stat"><div class="stat-label">Tracked entries</div><div class="stat-value">24</div><div class="stat-note">Across 3 projects</div></div><div class="stat"><div class="stat-label">Most tracked</div><div class="stat-value">Timesheet App</div><div class="stat-note" style="color:var(--app-muted)">8h 20m this week</div></div></div>
+            <div class="two-col">
+              <section class="panel"><div class="panel-head"><h2>Weekly overview</h2><div class="week-nav"><button aria-label="Previous week"><i data-lucide="chevron-left" aria-hidden="true"></i></button><span>Nov 23 – Nov 29</span><button aria-label="Next week"><i data-lucide="chevron-right" aria-hidden="true"></i></button></div></div><div class="week-grid"><div></div><div class="day">MON<br>23</div><div class="day">TUE<br>24</div><div class="day" style="color:var(--app-primary)">WED<br>25</div><div class="day">THU<br>26</div><div class="day">FRI<br>27</div><div class="day">SAT<br>28</div><div class="day">SUN<br>29</div><div class="row-label">Timesheet App</div><div class="cell">1h 30m<span>2 entries</span></div><div class="cell active">3h 20m<span>4 entries</span></div><div class="cell active">2h 10m<span>3 entries</span></div><div class="cell">—</div><div class="cell">—</div><div class="cell">—</div><div class="cell">—</div><div class="row-label">Internal Ops</div><div class="cell">45m<span>1 entry</span></div><div class="cell">1h 15m<span>2 entries</span></div><div class="cell">30m<span>1 entry</span></div><div class="cell">—</div><div class="cell">—</div><div class="cell">—</div><div class="cell">—</div></div></section>
+              <section class="panel timer"><div class="panel-head"><h2>Active timer</h2><i data-lucide="more-horizontal" aria-hidden="true"></i></div><div class="timer-meta">Timesheet App · Implement report API</div><div class="timer-time">01:42:18</div><div class="timer-controls"><button class="select">Timesheet App <i data-lucide="chevron-down" aria-hidden="true" style="float:right"></i></button><button class="stop"><i data-lucide="square" aria-hidden="true"></i> Stop</button></div></section>
+            </div>
+            <section class="panel"><div class="panel-head"><h2>Recent entries</h2><button class="secondary-btn">View all <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div><table><thead><tr><th>Project</th><th>Activity</th><th>Date</th><th>Duration</th><th>Status</th></tr></thead><tbody><tr><td><strong>Timesheet App</strong></td><td>Implement report API</td><td>Today</td><td>2h 10m</td><td><span class="tag"><span class="dot"></span>Tracked</span></td></tr><tr><td><strong>Internal Ops</strong></td><td>Weekly planning</td><td>Yesterday</td><td>1h 15m</td><td><span class="tag"><span class="dot"></span>Tracked</span></td></tr><tr><td><strong>Timesheet App</strong></td><td>Authentication flow</td><td>Nov 23</td><td>1h 30m</td><td><span class="tag"><span class="dot"></span>Tracked</span></td></tr></tbody></table></section>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <section data-variant="Project-first" aria-label="Project-first dashboard" hidden>
+      <div class="app-window">
+        <aside class="sidebar"><div class="brand"><span>Initimesheet</span></div><div class="workspace"><span>My workspace</span><i data-lucide="chevron-down" aria-hidden="true"></i></div><nav class="nav" aria-label="Main navigation"><button class="active"><i data-lucide="folder-kanban" aria-hidden="true"></i>Projects</button><button><i data-lucide="clock-3" aria-hidden="true"></i>My time</button><button><i data-lucide="bar-chart-3" aria-hidden="true"></i>Reports</button></nav><div class="sidebar-bottom"><button class="nav"><span><i data-lucide="settings" aria-hidden="true"></i> Settings</span></button></div><div class="profile"><div class="avatar">DU</div><div><div style="font-weight:600;font-size:12px">Demo User One</div><div class="muted" style="font-size:11px">USER</div></div></div></aside>
+        <main class="main"><div class="topbar"><div><h1>Projects</h1><div class="subtitle">Choose a project to see time, activity, and progress.</div></div><div class="top-actions"><button class="primary-btn"><i data-lucide="plus" aria-hidden="true"></i> New project</button></div></div><div class="content"><div class="stats"><div class="stat"><div class="stat-label">Active projects</div><div class="stat-value">3</div><div class="stat-note" style="color:var(--app-muted)">All projects are healthy</div></div><div class="stat"><div class="stat-label">Tracked this week</div><div class="stat-value">18h 35m</div><div class="stat-note">Across all projects</div></div><div class="stat"><div class="stat-label">Top project</div><div class="stat-value">Timesheet App</div><div class="stat-note" style="color:var(--app-muted)">45% of tracked time</div></div></div><section class="panel"><div class="panel-head"><h2>My projects</h2><button class="secondary-btn">Sort <i data-lucide="arrow-down-up" aria-hidden="true"></i></button></div><table><thead><tr><th>Project</th><th>Code</th><th>This week</th><th>Last activity</th><th></th></tr></thead><tbody><tr><td><strong>Timesheet App</strong><div class="muted" style="font-size:11px;margin-top:3px">Core assessment project</div></td><td><span class="tag">TIMESHEET-APP</span></td><td>8h 20m</td><td>Today, 14:22</td><td><button class="icon-btn" aria-label="Open Timesheet App"><i data-lucide="arrow-right" aria-hidden="true"></i></button></td></tr><tr><td><strong>Internal Ops</strong><div class="muted" style="font-size:11px;margin-top:3px">Planning and coordination</div></td><td><span class="tag">INTERNAL-OPS</span></td><td>4h 10m</td><td>Yesterday, 16:05</td><td><button class="icon-btn" aria-label="Open Internal Ops"><i data-lucide="arrow-right" aria-hidden="true"></i></button></td></tr><tr><td><strong>Research</strong><div class="muted" style="font-size:11px;margin-top:3px">Exploration and notes</div></td><td><span class="tag">RESEARCH</span></td><td>2h 45m</td><td>Nov 23, 10:40</td><td><button class="icon-btn" aria-label="Open Research"><i data-lucide="arrow-right" aria-hidden="true"></i></button></td></tr></tbody></table></section><div class="two-col"><section class="panel"><div class="panel-head"><h2>Selected project · Timesheet App</h2></div><div class="muted">A project-first detail page can later include the task tracker, project timesheets, and a compact report.</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px"><div style="background:var(--app-surface-2);padding:12px;border-radius:9px"><div class="muted" style="font-size:11px">This week</div><strong style="display:block;margin-top:6px">8h 20m</strong></div><div style="background:var(--app-surface-2);padding:12px;border-radius:9px"><div class="muted" style="font-size:11px">Entries</div><strong style="display:block;margin-top:6px">9</strong></div><div style="background:var(--app-surface-2);padding:12px;border-radius:9px"><div class="muted" style="font-size:11px">Contributors</div><strong style="display:block;margin-top:6px">2</strong></div></div></section><section class="panel"><div class="panel-head"><h2>Quick actions</h2></div><div style="display:grid;gap:9px"><button class="secondary-btn" style="justify-content:space-between">Start timer <i data-lucide="play" aria-hidden="true"></i></button><button class="secondary-btn" style="justify-content:space-between">Add manual time <i data-lucide="plus" aria-hidden="true"></i></button><button class="secondary-btn" style="justify-content:space-between">View project report <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div></section></div></div></main>
+      </div>
+    </section>
+
+    <section data-variant="Login" aria-label="Login screen" hidden>
+      <div class="login-screen">
+        <div class="login-form"><form class="login-box"><div class="login-kicker">Initimesheet</div><h1>Welcome back</h1><p class="login-copy">Sign in to track your work, review your week, and keep every project moving.</p><div class="field"><label for="login-email">Email</label><input id="login-email" type="email" value="user1@example.test" /></div><div class="field"><label for="login-password">Password</label><input id="login-password" type="password" value="User123!" /></div><button class="primary-btn login-submit" type="button">Sign in <i data-lucide="arrow-right" aria-hidden="true"></i></button><div class="muted" style="font-size:11px;text-align:center;margin-top:16px">Demo account · USER</div></form></div>
+        <div class="login-side"><div><div class="login-kicker">Your work, clearly tracked</div><h2>Make time visible across every project.</h2><p>A calm workspace for timesheets, weekly progress, and reports—without screen monitoring or unnecessary noise.</p></div><div class="login-preview"><div class="login-preview-bar"><span></span><span></span><span></span></div><div style="font-size:11px;color:#55738c">This week</div><div style="font-size:25px;font-weight:650;color:#21415c;margin:7px 0 13px">18h 35m</div><div style="height:9px;border-radius:999px;background:#eaf5ff"><div style="height:9px;width:67%;border-radius:999px;background:#6fb4ee"></div></div><div style="display:flex;justify-content:space-between;font-size:10px;color:#7691a7;margin-top:8px"><span>Timesheet App</span><span>8h 20m</span></div></div></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById('initimesheet-mockup');
+      root.querySelectorAll('[data-view]').forEach((button) => {
+        button.addEventListener('click', () => {
+          root.querySelectorAll('[data-view]').forEach((item) => item.classList.remove('active'));
+          button.classList.add('active');
+          const title = root.querySelector('h1');
+          const subtitle = root.querySelector('.subtitle');
+          const labels = {
+            dashboard: ['Good morning, Demo', 'Tuesday, November 25, 2026 · Your work at a glance'],
+            timesheets: ['Timesheets', 'Review, filter, and manage your tracked time'],
+            reports: ['Reports', 'See totals by project and time period'],
+            projects: ['Projects', 'Choose a project to see time, activity, and progress.']
+          };
+          const key = button.dataset.view;
+          if (labels[key]) { title.textContent = labels[key][0]; subtitle.textContent = labels[key][1]; }
+        });
+      });
+      if (globalThis.lucide) globalThis.lucide.createIcons({ attrs: { width: 16, height: 16, 'stroke-width': 1.8 } });
+    })();
+  </script>
+</div>

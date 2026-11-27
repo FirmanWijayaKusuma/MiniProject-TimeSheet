@@ -1,0 +1,34 @@
+spring:
+  config:
+    import: optional:file:../.env[.properties]
+  application:
+    name: initimesheet
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/timesheet}
+    username: ${SPRING_DATASOURCE_USERNAME:timesheet_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:local-only-change-me}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+  flyway:
+    enabled: true
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+    session:
+      timeout: ${SESSION_TIMEOUT:30m}
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${SESSION_COOKIE_SECURE:false}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    url: /api/openapi.yaml

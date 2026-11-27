@@ -1,0 +1,5 @@
+spring:
+  datasource:
+    url: ${SPRING_TEST_DATASOURCE_URL:jdbc:postgresql://localhost:5432/timesheet_test}
+    username: ${SPRING_DATASOURCE_USERNAME:timesheet_app}
+    password: ${SPRING_DATASOURCE_PASSWORD:local-only-change-me}

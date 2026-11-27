@@ -1,0 +1,27 @@
+# Java / Maven
+backend/target/
+*.class
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# Local environment and IDE files
+.env
+**/.env
+frontend/.env
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local manual API testing artifacts (may contain session cookies or credentials)
+cookies.txt
+login.json
+
+# Machine-local tooling (contains local paths)
+graphify-out/
+.claude/
