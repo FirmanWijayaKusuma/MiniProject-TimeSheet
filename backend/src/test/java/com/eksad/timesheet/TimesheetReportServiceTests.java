@@ -11,6 +11,7 @@ import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.http.HttpStatus;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -38,6 +39,6 @@ class TimesheetReportServiceTests {
 
         assertEquals("sensitive database detail", exception.getCause().getMessage());
         assertEquals(HttpStatus.SERVICE_UNAVAILABLE, response.getStatusCode());
-        assertEquals("Rekap tidak tersedia saat ini.", response.getBody().message());
+        assertEquals("Rekap tidak tersedia saat ini.", Objects.requireNonNull(response.getBody()).message());
     }
 }

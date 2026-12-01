@@ -17,5 +17,19 @@ services:
       retries: 10
       start_period: 10s
 
+  # Optional web UI for inspecting the database during development and demos.
+  # Started only with: docker compose --profile tools up -d
+  adminer:
+    image: adminer:4.8.1
+    profiles: ["tools"]
+    environment:
+      ADMINER_DEFAULT_SERVER: postgres
+    ports:
+      # Bound to loopback so the database UI is not exposed to the local network.
+      - "127.0.0.1:${ADMINER_PORT:-8081}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
 volumes:
   postgres_data:

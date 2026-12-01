@@ -20,6 +20,20 @@ Backend membutuhkan JDK 25 LTS, Maven 3.6.3 atau lebih baru, Docker, dan Docker 
 
 Frontend berjalan di Vite dan meneruskan permintaan `/api` ke backend pada `http://localhost:8080`. Default CORS backend mengizinkan Vite pada `localhost:5173` dan alias loopback `127.0.0.1:5173`; `FRONTEND_ORIGIN` dapat dipakai untuk origin frontend kustom.
 
+### Melihat database lewat browser (opsional)
+
+Jalankan `docker compose --profile tools up -d`, lalu buka `http://localhost:8081/?pgsql=postgres&username=timesheet_app&db=timesheet` (Adminer; parameter `pgsql` langsung memilih PostgreSQL). Default Adminer adalah MySQL, jadi bila membuka `http://localhost:8081` biasa, ubah System ke PostgreSQL terlebih dahulu. Isi form login:
+
+| Field | Nilai |
+|---|---|
+| System | PostgreSQL |
+| Server | `postgres` |
+| Username | nilai `POSTGRES_USER` di `.env` |
+| Password | nilai `POSTGRES_PASSWORD` di `.env` |
+| Database | `timesheet` (aplikasi) atau `timesheet_test` (tes) |
+
+Port hanya terbuka di `127.0.0.1`. Service ini tidak ikut berjalan pada `docker compose up -d` biasa. Untuk menghentikannya saja: `docker compose stop adminer`.
+
 ### Akses berdasarkan role
 
 | Role | Hak akses |
@@ -33,6 +47,7 @@ Setiap request memeriksa sesi dan status akun aktif. Akun nonaktif tidak dapat l
 
 - [OpenAPI](docs/openapi.yaml) memuat endpoint, skema request/response, sesi, CSRF, role, dan status error. Swagger UI memakai kontrak ini sebagai sumber spesifikasi, yang disajikan aplikasi pada `GET /api/openapi.yaml`.
 - [Model data](docs/data-model.md) merangkum tabel, constraint, indeks, serta relasi.
+- [Peta kode](docs/code-map.md) menghubungkan setiap fitur ke file frontend, endpoint, controller, service, repository, dan tes, dengan link langsung ke baris kodenya.
 - [Hasil acceptance test](docs/acceptance-tests.md) mencatat expected, actual, status, dan pemeriksaan manual yang masih perlu dilakukan.
 - [Prompt log](docs/prompt-log.md) mencatat prompt penting dan batas metadata model yang tersedia.
 - [API/service flow](.github/modernize/assessment/engines/facts/api-service-contracts.md) menjelaskan endpoint dan alur request lintas layer.

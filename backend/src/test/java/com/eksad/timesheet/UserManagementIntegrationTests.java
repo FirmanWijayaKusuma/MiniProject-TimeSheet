@@ -18,6 +18,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -139,11 +140,11 @@ class UserManagementIntegrationTests {
     void roleChangesTakeEffectForAnExistingSession() throws Exception {
         HttpClient adminClient = loggedInClient("admin@example.test", "Admin123!");
         HttpClient userClient = loggedInClient("user1@example.test", "User123!");
-        long userId = jdbcTemplate.queryForObject(
+        long userId = Objects.requireNonNull(jdbcTemplate.queryForObject(
                 "SELECT id FROM users WHERE email = ?",
                 Long.class,
                 "user1@example.test"
-        );
+        ));
 
         try {
             HttpResponse<String> updateResponse = patch(adminClient, "/api/users/" + userId, Map.of(

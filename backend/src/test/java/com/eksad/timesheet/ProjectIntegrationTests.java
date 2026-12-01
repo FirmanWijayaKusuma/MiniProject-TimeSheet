@@ -20,6 +20,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -52,11 +53,11 @@ class ProjectIntegrationTests {
 
     @Test
     void authenticatedUsersReceiveOnlyActiveProjects() throws Exception {
-        long inactiveProjectId = jdbcTemplate.queryForObject(
+        long inactiveProjectId = Objects.requireNonNull(jdbcTemplate.queryForObject(
                 "SELECT id FROM projects WHERE code = ?",
                 Long.class,
                 INACTIVE_PROJECT_CODE
-        );
+        ));
         jdbcTemplate.update("UPDATE projects SET active = FALSE WHERE id = ?", inactiveProjectId);
 
         assertEquals(401, get(newClient(), "/api/projects").statusCode());
@@ -121,11 +122,11 @@ class ProjectIntegrationTests {
 
         HttpResponse<String> deleteResponse = delete(adminClient, "/api/projects/" + projectId);
         assertEquals(204, deleteResponse.statusCode());
-        assertFalse(jdbcTemplate.queryForObject(
+        assertFalse(Objects.requireNonNull(jdbcTemplate.queryForObject(
                 "SELECT active FROM projects WHERE id = ?",
                 Boolean.class,
                 projectId
-        ));
+        )));
         assertEquals(1, jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM timesheets WHERE project_id = ?",
                 Integer.class,
@@ -137,11 +138,11 @@ class ProjectIntegrationTests {
     @Test
     void onlyAdminCanCreateUpdateOrDeactivateProjects() throws Exception {
         HttpClient userClient = loggedInClient("user1@example.test", "User123!");
-        long projectId = jdbcTemplate.queryForObject(
+        long projectId = Objects.requireNonNull(jdbcTemplate.queryForObject(
                 "SELECT id FROM projects WHERE code = ?",
                 Long.class,
                 "ENGINEERING"
-        );
+        ));
 
         assertEquals(403, post(userClient, "/api/projects", Map.of(
                 "code", uniqueCode("USER"),

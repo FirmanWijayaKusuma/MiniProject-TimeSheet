@@ -19,6 +19,7 @@ import java.net.http.HttpResponse;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -239,11 +240,11 @@ class TimesheetIntegrationTests {
     }
 
     private long userId(String email) {
-        return jdbcTemplate.queryForObject("SELECT id FROM users WHERE email = ?", Long.class, email);
+        return Objects.requireNonNull(jdbcTemplate.queryForObject("SELECT id FROM users WHERE email = ?", Long.class, email));
     }
 
     private long projectId(String code) {
-        return jdbcTemplate.queryForObject("SELECT id FROM projects WHERE code = ?", Long.class, code);
+        return Objects.requireNonNull(jdbcTemplate.queryForObject("SELECT id FROM projects WHERE code = ?", Long.class, code));
     }
 
     private HttpClient loggedInClient(String email, String password) throws Exception {

@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 import java.time.LocalDate;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -63,25 +64,25 @@ class DatabaseMigrationTests {
     }
 
     private int countRows(String table) {
-        return jdbcTemplate.queryForObject(
+        return Objects.requireNonNull(jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM " + table,
                 Integer.class
-        );
+        ));
     }
 
     private int countUsersByRole(String role) {
-        return jdbcTemplate.queryForObject(
+        return Objects.requireNonNull(jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM users WHERE role = ?",
                 Integer.class,
                 role
-        );
+        ));
     }
 
     private int countProjectsByActive(boolean active) {
-        return jdbcTemplate.queryForObject(
+        return Objects.requireNonNull(jdbcTemplate.queryForObject(
                 "SELECT COUNT(*) FROM projects WHERE active = ?",
                 Integer.class,
                 active
-        );
+        ));
     }
 }
